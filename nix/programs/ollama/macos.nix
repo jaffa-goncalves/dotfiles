@@ -1,14 +1,17 @@
 { pkgs, config, ... }:
 
+let
+  ollamaMlx = pkgs.callPackage ./package.nix { };
+in
 {
-  home.packages = [ pkgs.ollama ];
+  home.packages = [ ollamaMlx ];
 
   launchd.agents.ollama = {
     enable = true;
 
     config = {
       ProgramArguments = [
-        "${pkgs.ollama}/bin/ollama"
+        "${ollamaMlx}/bin/ollama"
         "serve"
       ];
 
