@@ -39,5 +39,12 @@
 
       # Writing
       streetsidesoftware.code-spell-checker
+
+      # SSH
+      ms-vscode-remote.remote-ssh
+
+      
     ];
+
+    
 }

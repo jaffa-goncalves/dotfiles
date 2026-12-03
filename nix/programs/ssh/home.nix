@@ -24,5 +24,10 @@
   StrictHostKeyChecking = true;
 };
 
+includes = [
+  "~/.lima/msl-base/ssh.config"
+  "~/.ssh/config.d/*.conf"
+];
+
 };
 }
