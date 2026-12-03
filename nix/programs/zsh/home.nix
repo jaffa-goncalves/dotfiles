@@ -15,6 +15,11 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
+    envExtra = ''
+      export PATH="$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH"
+    '';
+
+
     history = {
       path = "$HOME/.zsh_history";
       size = 5000;
@@ -24,8 +29,4 @@
       ignoreSpace = true;
     };
   };
-
-envExtra = ''
-  export PATH="$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH"
-'';
 }
