@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./settings.nix
+    ./nixpkgs.nix
     ./security.nix
     ./nix.nix
     ./homebrew.nix
