@@ -6,6 +6,9 @@
 
   homebrew = {
     enable = true;
+    taps = ["
+      nikitabobko/tap"
+    ];
 
     onActivation = {
       autoUpdate = false;
