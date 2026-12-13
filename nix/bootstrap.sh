@@ -1,47 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-main() {
-    # Exit immediately if Nix is already installed.
-    if command -v nix >/dev/null 2>&1 \
-        || [[ -x /nix/var/nix/profiles/default/bin/nix ]] \
-        || [[ -x "$HOME/.nix-profile/bin/nix" ]]; then
-        echo "Nix is already installed. Nothing to do."
-        return 0
-    fi
+owner="${GITHUB_OWNER:-jaffa-goncalves}"
+repo="${DOTFILES_REPO:-dotfiles}"
+ref="${DOTFILES_REF:-main}"
+os="$(uname -s)"
+tmp="$(mktemp -d)"
+trap 'rm -rf -- "$tmp"' EXIT
 
-    # Bootstrap sources.
-    local owner="${GITHUB_OWNER:?GITHUB_OWNER must be specified}"
-    local repo="${DOTFILES_REPO:-dotfiles}"
-    local ref="${DOTFILES_REF:-main}"
+install_nix() {
     local version="${NIX_VERSION:-2.36.0}"
-
     local base_url="https://raw.githubusercontent.com/$owner/$repo/$ref/nix"
     local installer_url="https://releases.nixos.org/nix/nix-$version/install"
-    local os
-    os="$(uname -s)"
 
-    # Validate platform and install prerequisites.
-    case "$os" in
-        Linux)
-            sudo apt-get update
-            sudo apt-get install -y \
-                curl ca-certificates xz-utils
-            ;;
-        Darwin)
-            ;;
-        *)
-            echo "Unsupported operating system: $os" >&2
-            return 1
-            ;;
-    esac
-
-    # Download bootstrap resources.
-    local tmp
-    tmp="$(mktemp -d)"
-    trap 'rm -rf "$tmp"' EXIT
-    # Keep the cleanup path available after main returns.
-    trap "rm -rf -- '$tmp'" EXIT
+    if [[ "$os" == Linux ]]; then
+        sudo apt-get update
+        sudo apt-get install -y curl ca-certificates xz-utils
+    fi
 
     curl -fsSL "$installer_url" -o "$tmp/install"
     curl -fsSL "$base_url/nix.conf" -o "$tmp/nix.conf"
@@ -77,14 +52,41 @@ main() {
             ;;
     esac
 
-    # Initialize Nix for this process.
     export PATH="/nix/var/nix/profiles/default/bin:$PATH"
-
-    # Verify installation and configuration.
     nix --version
-    nix config show | grep '^experimental-features'
-
-    echo "Nix bootstrap complete."
 }
 
-main "$@"
+activate_macbook() {
+    if [[ ! -x /opt/homebrew/bin/brew ]]; then
+        curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh \
+            -o "$tmp/install-brew"
+        sudo -v
+        NONINTERACTIVE=1 /bin/bash "$tmp/install-brew"
+    fi
+    /opt/homebrew/bin/brew --version
+
+    local flake="github:$owner/$repo/$ref?dir=nix#macbook"
+    sudo -H "$(command -v nix)" --extra-experimental-features 'nix-command flakes' \
+        run --refresh github:nix-darwin/nix-darwin#darwin-rebuild -- \
+        switch --flake "$flake"
+}
+
+case "$os" in
+    Darwin)
+        if [[ "$(uname -m)" != arm64 || "$(id -un)" != jaffa ]]; then
+            echo "The macbook host requires an Apple Silicon Mac and the jaffa account." >&2
+            exit 1
+        fi
+        ;;
+    Linux) ;;
+    *) echo "Unsupported operating system: $os" >&2; exit 1 ;;
+esac
+
+export PATH="$PATH:/nix/var/nix/profiles/default/bin:$HOME/.nix-profile/bin"
+if ! command -v nix >/dev/null 2>&1; then
+    install_nix
+fi
+
+if [[ "$os" == Darwin ]]; then
+    activate_macbook
+fi

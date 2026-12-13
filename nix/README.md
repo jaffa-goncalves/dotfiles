@@ -1,5 +1,22 @@
 # Declarative Computing Infrastructure
 
+## Bootstrap an Apple Silicon Mac
+
+Sign in to the desktop as the administrator named `jaffa`. Run this in a native Terminal session without prefixing the script with sudo. Review the selected revision first because activation runs with administrator privileges.
+
+```sh
+export DOTFILES_REF=main
+curl -fsSL "https://raw.githubusercontent.com/jaffa-goncalves/dotfiles/$DOTFILES_REF/nix/bootstrap.sh" -o ~/dotfiles-bootstrap.sh &&
+  /bin/bash ~/dotfiles-bootstrap.sh
+```
+
+Use a commit SHA instead of `main` to pin both downloads. The script installs missing Nix and Homebrew, then switches the GitHub flake at `?dir=nix#macbook`, including Home Manager and the selected casks. Rerun it to reconcile an existing installation. No checkout is required. The repository-root bootstrap is a separate legacy workflow.
+
+- Before migrating, move aside any `~/.aerospace.toml` or legacy `~/.config/aerospace` directory symlink from `link_config.sh`. Home Manager now links the repository TOML into that directory.
+- Authenticate when prompted and complete any Command Line Tools installation. If nix-darwin reports unmanaged files under `/etc`, review and back up the named files before retrying.
+- Grant AeroSpace access in System Settings → Privacy & Security → Accessibility. Approve launch at login if prompted under General → Login Items. Reopen AeroSpace if macOS requests it.
+- Open a new terminal and run `aerospace reload-config`. Log out and back in to verify automatic launch and refresh any cached Dock and widget preferences.
+
 ## 1. Overview
 
 This repository defines a modular, reproducible personal computing infrastructure using Nix, nix-darwin, and Home Manager.
@@ -170,7 +187,7 @@ Examples include:
 - Package licensing policies.
 - System infrastructure shared across hosts.
 
-The Darwin implementation currently provides Homebrew integration and Nixpkgs configuration.
+The Darwin modules manage Nix, Nixpkgs, Homebrew and security policy. Personal macOS defaults live in `homes/jaffa/darwin/system.nix`.
 
 Homebrew infrastructure belongs in the systems layer, but individual Homebrew applications belong in their respective program modules.
 
