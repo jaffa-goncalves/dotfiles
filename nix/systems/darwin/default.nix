@@ -7,4 +7,6 @@
     ./nix.nix
     ./homebrew.nix
   ];
+
+  programs.zsh.enable = true;
 }
