@@ -6,6 +6,9 @@
       magnification = false;
       autohide = true;
       show-recents = false;
+      static-only = true;
+      persistent-apps = [];
+      persistent-others = [];
     };
 
     WindowManager = {
