@@ -43,10 +43,12 @@
       # SSH
       ms-vscode-remote.remote-ssh
 
-    ] ++ (with pkgs.vscode-marketplace; [
-
-      # Model-Based Systems Engineering
-      jamied.sysml-v2-support
-
-    ]);
+    ] ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
+      {
+        name = "sysml-v2-support";
+        publisher = "JamieD";
+        version = "0.64.0";
+        sha256 = "sha256-/zfiY+qj8fBhr94SLBgdCdg5aOzU05KoIA0dMrMHFOs=";
+      }
+    ];
 }
