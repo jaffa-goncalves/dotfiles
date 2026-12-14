@@ -43,6 +43,9 @@
       # SSH
       ms-vscode-remote.remote-ssh
 
+      # Model-Based Systems Engineering
+      jamied.sysml-v2-support
+
       
     ];
 
