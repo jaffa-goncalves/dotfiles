@@ -43,11 +43,10 @@
       # SSH
       ms-vscode-remote.remote-ssh
 
+    ] ++ (with pkgs.vscode-marketplace; [
+
       # Model-Based Systems Engineering
       jamied.sysml-v2-support
 
-      
-    ];
-
-    
+    ]);
 }
