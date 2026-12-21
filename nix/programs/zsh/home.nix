@@ -16,9 +16,16 @@
     syntaxHighlighting.enable = true;
 
     envExtra = ''
-      export PATH="$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH"
-    '';
+      typeset -U path PATH
 
+      path=(
+        /run/current-system/sw/bin
+        "/etc/profiles/per-user/$USER/bin"
+        "$HOME/.nix-profile/bin"
+        /nix/var/nix/profiles/default/bin
+        $path
+      )
+    '';
 
     history = {
       path = "$HOME/.zsh_history";
