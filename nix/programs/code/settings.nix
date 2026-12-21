@@ -1,4 +1,8 @@
 {
+  # Keep settings editable in VS Code. On activation, Home Manager merges
+  # these declared settings into the local file, with declared values winning.
+  programs.vscode.profiles.default.mutableUserSettings = true;
+
   programs.vscode.profiles.default.userSettings = {
     # Appearance
     "workbench.colorTheme" = "Catppuccin Mocha";
