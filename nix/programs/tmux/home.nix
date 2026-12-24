@@ -5,7 +5,7 @@
     enable = true;
     mouse = true;
     terminal = "tmux-256color";
-    shell = "${config.programs.zsh.package}/bin/zsh"
+    shell = "${config.programs.zsh.package}/bin/zsh";
 
     plugins = with pkgs.tmuxPlugins; [
       {
