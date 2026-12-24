@@ -41,6 +41,14 @@
         };
       };
 
+      # Conventional Linux hosts.
+      homeConfigurations = {
+        wsl-host = mkHost {
+          inherit inputs;
+          host = import ./hosts/wsl-host;
+        };
+      };
+
       # Future NixOS hosts.
       nixosConfigurations = {};
     };
