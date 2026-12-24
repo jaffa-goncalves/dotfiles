@@ -1,6 +1,6 @@
 {
   hostname = "wsl-host";
-  platform = "x86_64-linux-linux";
+  platform = "x86_64-linux";
   backend = "home-manager";
 
   users = [
