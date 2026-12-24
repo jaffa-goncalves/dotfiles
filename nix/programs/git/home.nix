@@ -15,7 +15,7 @@
         autocrlf = "input";
       };
 
-      init.defaultBranch = "main";
+      init.defaultBranch = "trunk";
       pull.rebase = true;
       fetch.prune = true;
       push.autoSetupRemote = true;
