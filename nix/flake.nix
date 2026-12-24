@@ -39,13 +39,15 @@
           inherit inputs;
           host = import ./hosts/lima-work;
         };
-      };
 
-      # Conventional Linux hosts.
-      homeConfigurations = {
         wsl-host = mkHost {
           inherit inputs;
           host = import ./hosts/wsl-host;
+        };
+
+        "jaffa@vps-host" = mkHost {
+          inherit inputs;
+          host = import ./hosts/vps-host;
         };
       };
 
